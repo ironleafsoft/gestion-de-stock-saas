@@ -81,7 +81,6 @@ flowchart LR
   - ataques: inyección SQL, CSRF, robo de sesión, escalada de permisos y contaminación de prototipos;
   - aislamiento entre negocios, cobros y panel del administrador.
 - **16 migraciones SQL versionadas.**
-- **Pruebas visuales** en navegador con Playwright: escritorio y celular, modo claro y oscuro.
 
 ## Tecnologías
 
@@ -91,7 +90,7 @@ flowchart LR
 | API | Node.js, Fastify, TypeScript, zod, bcrypt |
 | Base de datos | PostgreSQL 17 con Row Level Security, SQL directo con `pg` |
 | Integraciones | ARCA (WSAA + WSFEv1) con node-forge, códigos QR, PDF (jsPDF) y Excel |
-| Calidad | node:test, Playwright |
+| Calidad | node:test |
 | Infraestructura | Docker, Portainer, Caddy (HTTPS) |
 
 ## Autor
