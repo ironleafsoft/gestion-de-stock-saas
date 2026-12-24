@@ -18,10 +18,35 @@ Nació como proyecto de tesis para una tienda de indumentaria: migré a TypeScri
 
 [Ver la landing completa](capturas/landing-completa.png)
 
+### Por dentro
+
+| Inicio | Punto de venta |
+|---|---|
+| ![Inicio con lo vendido hoy y lo que hay que reponer](capturas/inicio.png) | ![Punto de venta con el carrito](capturas/ventas.png) |
+
+| Caja | Compras |
+|---|---|
+| ![Caja abierta con el cierre](capturas/caja.png) | ![Carga de una compra al proveedor](capturas/compras.png) |
+
+| Productos con sus variantes | Modo oscuro |
+|---|---|
+| ![Producto desplegado con talles y colores](capturas/productos.png) | ![Inicio en modo oscuro](capturas/inicio-oscuro.png) |
+
+<p align="center">
+  <img src="capturas/celular-ventas.png" alt="Punto de venta en el celular" width="260" />
+  <img src="capturas/celular-variantes.png" alt="Elección de talle y color en el celular" width="260" />
+</p>
+
+Los datos de las capturas son de un negocio de ejemplo.
+
 ## Qué hace
 
 **Para cada negocio**
 - **Punto de venta:** el stock se descuenta en una transacción, así dos cajas no pueden vender la última unidad a la vez. Imprime tickets de 80 mm o PDF.
+- **Código de barras y pago combinado:** el lector suma el producto a la venta, y se puede cobrar una parte en efectivo y otra con tarjeta o transferencia.
+- **Control de caja:** apertura con el efectivo inicial, retiros e ingresos, y cierre que muestra si sobra o falta plata.
+- **Compras y ganancia:** lo que llega del proveedor suma stock y actualiza el costo. La ganancia la ve solo el dueño.
+- **Variantes:** talles y colores agrupados en un solo producto, y aumentos de precio por porcentaje.
 - **Stock por sucursal,** con alertas de stock mínimo.
 - **Cambios y devoluciones** por número de ticket, con plazo configurable y cálculo de diferencias. En un cambio no se puede "regalar" una promo.
 - **Promociones** por fechas: porcentaje, 2x1, 3x2 y segunda unidad, aplicadas automáticamente en caja.
@@ -76,11 +101,13 @@ flowchart LR
 
 ## Calidad
 
-- **53 tests automáticos de la API** (`node:test`):
+- **64 tests automáticos de la API** (`node:test`):
   - funcionamiento: ventas, cambios, promociones y facturación con un ARCA simulado;
   - ataques: inyección SQL, CSRF, robo de sesión, escalada de permisos y contaminación de prototipos;
   - aislamiento entre negocios, cobros y panel del administrador.
-- **16 migraciones SQL versionadas.**
+- **Prueba de una venta completa en el navegador:** abre la caja, escanea, cobra con dos medios de pago y cierra.
+- **GitHub Actions** corre todas las pruebas en cada cambio.
+- **19 migraciones SQL versionadas.**
 
 ## Tecnologías
 
@@ -90,7 +117,7 @@ flowchart LR
 | API | Node.js, Fastify, TypeScript, zod, bcrypt |
 | Base de datos | PostgreSQL 17 con Row Level Security, SQL directo con `pg` |
 | Integraciones | ARCA (WSAA + WSFEv1) con node-forge, códigos QR, PDF (jsPDF) y Excel |
-| Calidad | node:test |
+| Calidad | node:test, GitHub Actions |
 | Infraestructura | Docker, Portainer, Caddy (HTTPS) |
 
 ## Autor
